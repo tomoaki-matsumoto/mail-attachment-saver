@@ -6,3 +6,4 @@ mail_service_backups/
 *.eml
 *.mbox
 *.zip
+/dist/

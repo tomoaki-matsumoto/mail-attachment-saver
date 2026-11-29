@@ -59,7 +59,7 @@
 				<key>ActionParameters</key>
 				<dict>
 					<key>COMMAND_STRING</key>
-					<string>exec /usr/bin/open -g -a "$HOME/Applications/メール添付保存.app"</string>
+					<string>exec /usr/bin/open -g -b local.mailtools.attachment-saver.standalone --args --save</string>
 					<key>CheckedForUserDefaultShell</key>
 					<true/>
 					<key>inputMethod</key>
