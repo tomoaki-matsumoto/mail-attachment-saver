@@ -30,7 +30,8 @@ def run_osascript(script, *args, language="AppleScript"):
 def selected_messages():
     # Snapshot every source once, so a later selection change cannot change
     # which message is saved. JSON preserves MIME line breaks and Unicode.
-    script = '''const mail = Application("Mail");
+    # The name "Mail" can also resolve to Apple's Mail Quick Look extension.
+    script = '''const mail = Application("com.apple.mail");
     let messages = mail.selection();
     if (messages.length === 0) {
         mail.activate();
@@ -120,7 +121,7 @@ def focused_source(messages, focus):
 def mail_focus():
     # Reactivation restores Mail's last focused pane after launching in Terminal.
     pid = int(run_osascript('''ObjC.import('AppKit');
-        Application('Mail').activate();
+        Application('com.apple.mail').activate();
         $.NSRunningApplication.runningApplicationsWithBundleIdentifier('com.apple.mail')
             .objectAtIndex(0).processIdentifier;''', language="JavaScript"))
     return focused_message(pid)
@@ -157,7 +158,7 @@ def mail_source():
                        f'添付{len(parts)}個: {names} | ID: {message["id"]}')
     # Pass labels as arguments, never as executable AppleScript text.
     script = '''on run choices
-        tell application "Mail"
+        tell application id "com.apple.mail"
             activate
             set answer to choose from list choices with prompt "添付を保存するメッセージを1通選んでください。" multiple selections allowed false empty selection allowed false
             if answer is false then return ""

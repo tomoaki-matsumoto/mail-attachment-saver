@@ -110,7 +110,7 @@ def main():
             "CFBundleIdentifier": "local.mailtools.attachment-saver.standalone",
             "CFBundleName": NAME, "CFBundleDisplayName": NAME,
             "CFBundlePackageType": "APPL", "CFBundleInfoDictionaryVersion": "6.0",
-            "CFBundleVersion": "3", "CFBundleShortVersionString": "2.1",
+            "CFBundleVersion": "4", "CFBundleShortVersionString": "2.1.1",
             "LSMinimumSystemVersion": args.min_macos, "LSUIElement": True,
             "NSAppleEventsUsageDescription": "メールで選択したメッセージを読み取り、添付を保存します。",
             "NSDownloadsFolderUsageDescription": "選択した添付をダウンロードフォルダに保存します。",
